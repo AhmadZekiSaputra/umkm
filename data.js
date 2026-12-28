@@ -7,8 +7,8 @@ const SITE_CONFIG = {
   brandName: "Kasir",
   brandSuffix: "VIP",
   ownerName: "KasirVIP Studio",
-  whatsappNumber: "6281234567890", // Format internasional tanpa + dan tanpa 0 di depan
-  upworkUrl: "https://www.upwork.com/freelancers/~GANTI_ID_ANDA",
+  whatsappNumber: "6281229523471", // Format internasional tanpa + dan tanpa 0 di depan
+  upworkUrl: "https://ahmadzekisaputra.github.io/Portofolio/",
   tiktokHandle: "@kasirvip.id",
   email: "halo@kasirvip.id",
 };
@@ -51,7 +51,7 @@ const I18N = {
     ctaDesc:
       "Konsultasikan kebutuhan kasir cafe, bakery, butik, atau laundry Anda via WhatsApp sekarang.",
     ctaBtnWa: "Konsultasi Gratis via WA",
-    ctaBtnUpwork: "Lihat Profil Upwork",
+    ctaBtnUpwork: "Lihat Portofolio",
     footerCopy: "Aplikasi kasir web modern untuk UMKM naik kelas.",
   },
   en: {
@@ -91,7 +91,7 @@ const I18N = {
     ctaDesc:
       "Let's build a fast, custom-branded web cashier tailored to your cafe, bakery, boutique, or service.",
     ctaBtnWa: "Chat on WhatsApp",
-    ctaBtnUpwork: "View Upwork Profile",
+    ctaBtnUpwork: "View Portfolio",
     footerCopy: "Modern web-based POS built for growing businesses.",
   },
 };
