@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="gold">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KasirVIP — Aplikasi Kasir UMKM Mewah Tanpa Biaya Bulanan</title>
+  <meta name="description" content="Demo aplikasi kasir digital (POS) berkelas untuk UMKM: hitung kembalian otomatis, QRIS, cetak struk, kirim nota WhatsApp, dan rekap omzet harian." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Announcement Ribbon -->
+  <div class="top-ribbon">
+    <div class="container top-ribbon__inner">
+      <div class="top-ribbon__text">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span data-i18n="ribbonText">Demo Live Aplikasi Kasir UMKM Mewah — Coba Langsung di HP &amp; Laptop</span>
+      </div>
+      <div class="top-ribbon__controls">
+        <div class="theme-swatches" role="group" aria-label="Pilih tema warna">
+          <span data-i18n="themeLabel" style="font-size:0.74rem;opacity:0.75;margin-right:4px;">Tema:</span>
+          <button class="theme-swatch is-active" data-set-theme="gold" title="Obsidian Gold" aria-label="Tema Obsidian Gold"></button>
+          <button class="theme-swatch" data-set-theme="emerald" title="Royal Emerald" aria-label="Tema Emerald"></button>
+          <button class="theme-swatch" data-set-theme="kopi" title="Espresso Noir" aria-label="Tema Kopi"></button>
+          <button class="theme-swatch" data-set-theme="ivory" title="Ivory Silk" aria-label="Tema Ivory"></button>
+        </div>
+        <div class="lang-toggle" role="group" aria-label="Pilih bahasa">
+          <button class="is-active" data-set-lang="id">ID</button>
+          <button data-set-lang="en">EN</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Navbar -->
+  <header class="navbar">
+    <div class="container navbar__inner">
+      <a href="#" class="brand">
+        <span class="brand__mark" aria-hidden="true">K</span>
+        <span class="brand__text" id="brandLogoText">Kasir<span>VIP</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navigasi utama">
+        <a href="#kasir" data-i18n="navPos">Demo Kasir</a>
+        <a href="#services" data-i18n="navServices">Paket Kasir</a>
+        <a href="#process" data-i18n="navProcess">Cara Kerja</a>
+        <a href="#faq" data-i18n="navFaq">FAQ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn-ghost btn-sm" id="soundToggleBtn" title="Suara Kasir">🔊 Suara: ON</button>
+        <a href="#kasir" class="cart-btn">
+          <span>🧾</span>
+          <span>Struk</span>
+          <span class="cart-badge tabular" id="cartBadge">0</span>
+        </a>
+        <a href="#services" class="btn btn-primary btn-sm" data-i18n="navCta">Pesan Kasir</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero__grid">
+        <div>
+          <div class="scarcity-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span data-i18n="scarcityText">Slot Pembuatan Kasir Custom Minggu Ini: Tersisa 3 Usaha</span>
+          </div>
+          <span class="eyebrow" data-i18n="heroEyebrow">Point of Sale (POS) UMKM Modern</span>
+          <h1 class="hero__title" data-i18n-html="heroTitle">
+            Kasir Digital <em>Mewah</em> yang Bikin Pelanggan Betah &amp; Omzet Rapi.
+          </h1>
+          <p class="hero__subtitle" data-i18n="heroSubtitle">
+            Bukan sekadar mesin kasir biasa. Hitung total belanja otomatis, hitung kembalian, cetak struk PDF/thermal, kirim nota ke WhatsApp pelanggan, dan pantau omzet harian dalam 1 layar cepat.
+          </p>
+          <div class="hero__actions">
+            <a href="#kasir" class="btn btn-primary btn-lg" data-i18n="heroBtnDemo">Coba Mesin Kasir Sekarang</a>
+            <button type="button" class="btn btn-secondary btn-lg" id="heroOrderBtn" data-i18n="heroBtnOrder">Buat Kasir Brand Sendiri</button>
+          </div>
+
+          <div class="vip-reveal-card" id="vipRevealCard">
+            <div>
+              <div class="vip-reveal-card__badge">✨ <span data-i18n="vipBadge">Undangan Rahasia Sosmed</span></div>
+              <div style="font-size:0.84rem;color:var(--ink-secondary);" id="vipRevealDesc" data-i18n="vipDesc">
+                Klik tombol di kanan untuk membuka kode diskon rahasia + bonus setup menu.
+              </div>
+            </div>
+            <button type="button" class="vip-code-pill" id="vipRevealBtn">
+              🔒 <span data-i18n="vipBtn">Buka Kode Rahasia</span>
+            </button>
+          </div>
+
+          <div class="hero__trust">
+            <div class="trust-item">✓ <span data-i18n="trust1">Hitung kembalian &amp; QRIS otomatis</span></div>
+            <div class="trust-item">✓ <span data-i18n="trust2">Cetak struk &amp; kirim ke WhatsApp</span></div>
+            <div class="trust-item">✓ <span data-i18n="trust3">Gratis tanpa biaya langganan bulanan</span></div>
+          </div>
+        </div>
+
+        <!-- Hero Visual Showcase Stack -->
+        <div class="hero__visual">
+          <div class="showcase-frame">
+            <div class="showcase-frame__bar">
+              <div class="window-dots">
+                <span></span><span></span><span></span>
+              </div>
+              <div class="ba-toggle" role="group" aria-label="Bandingkan Sebelum dan Sesudah">
+                <button type="button" id="baBeforeBtn">Catat Kertas</button>
+                <button type="button" class="is-active" id="baAfterBtn">✨ KasirVIP</button>
+              </div>
+            </div>
+            <div class="showcase-frame__body" id="baShowcaseBody">
+              <div class="showcase-frame__img" style="background:linear-gradient(135deg,var(--accent-soft) 0%,var(--highlight-soft) 100%);display:flex;align-items:center;justify-content:space-between;padding:24px;border-radius:14px;border:1px solid var(--border-strong);">
+                <div>
+                  <span style="display:inline-block;background:var(--accent);color:var(--accent-ink);font-size:0.7rem;font-weight:800;padding:4px 10px;border-radius:999px;margin-bottom:8px;letter-spacing:0.04em;">LUXURY POS</span>
+                  <div style="font-family:var(--font-serif);font-size:1.35rem;font-weight:700;line-height:1.2;color:var(--ink);">Kasir Cepat + Struk WA</div>
+                  <div style="font-size:0.82rem;color:var(--ink-secondary);margin-top:4px;">Klik menu, bayar QRIS/Tunai, beres 5 detik</div>
+                </div>
+                <div style="font-size:3rem;">💳</div>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;">
+                <div class="mini-stat">
+                  <div class="mini-stat__label">Kecepatan Kasir</div>
+                  <div class="mini-stat__value tabular" style="color:var(--accent);">5 Detik</div>
+                </div>
+                <div class="mini-stat">
+                  <div class="mini-stat__label">Biaya Bulanan</div>
+                  <div class="mini-stat__value tabular">Rp 0</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="floating-pill" style="top:18px;right:-10px;">
+            <span class="floating-pill__icon">🧾</span>
+            <div>
+              <div style="font-weight:700;font-size:0.8rem;">Cetak Struk Instan</div>
+              <div style="font-size:0.72rem;color:var(--ink-muted);">Thermal &amp; PDF</div>
+            </div>
+          </div>
+          <div class="floating-pill" style="bottom:18px;left:-14px;">
+            <span class="floating-pill__icon">📊</span>
+            <div>
+              <div style="font-weight:700;font-size:0.8rem;">Rekap Omzet Live</div>
+              <div style="font-size:0.72rem;color:var(--ink-muted);">Anti selisih kas</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAIN WORKSPACE: INTERACTIVE LUXURY POS / KASIR -->
+    <section id="kasir" class="workbench">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow" data-i18n="posEyebrow">Interactive Live POS</span>
+          <h2 class="section-head__title" data-i18n="posTitle">Coba Mesin Kasir Langsung di Sini</h2>
+          <p class="section-head__desc" data-i18n="posDesc">
+            Pilih jenis usaha Anda, klik produk untuk masuk ke struk, pilih metode bayar, dan cetak nota secara instan.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="catalog-toolbar">
+            <div class="niche-switcher" id="nicheSwitcher" role="group" aria-label="Pilih jenis usaha"></div>
+            <div class="catalog-search-row">
+              <div class="search-box">
+                <span>🔍</span>
+                <input type="search" id="posSearch" placeholder="Cari menu / produk..." aria-label="Cari menu" />
+              </div>
+            </div>
+          </div>
+
+          <div id="categoryChips" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;"></div>
+
+          <div class="pos-layout">
+            <!-- Left: Product Menu Grid -->
+            <div>
+              <div class="product-grid" id="productGrid"></div>
+            </div>
+
+            <!-- Right: Sticky Cashier Register -->
+            <aside class="pos-register" aria-label="Mesin Kasir">
+              <div class="pos-register__head">
+                <div>
+                  <strong style="font-size:1rem;" id="posStoreTitle">Kopi Senja Roastery</strong>
+                  <div style="font-size:0.74rem;color:var(--ink-muted);" id="posOrderNo">Order #KSR-001</div>
+                </div>
+                <div style="display:flex;gap:6px;">
+                  <button type="button" class="btn btn-secondary btn-sm" id="holdOrderBtn" title="Tahan struk ini">⏸️ Tahan</button>
+                  <button type="button" class="btn btn-ghost btn-sm" id="clearPosBtn">Hapus</button>
+                </div>
+              </div>
+
+              <div id="heldOrdersBar" style="display:none;margin-bottom:10px;padding:8px 10px;border-radius:var(--radius-sm);background:var(--accent-soft);border:1px solid var(--border-strong);">
+                <div style="font-size:0.72rem;font-weight:700;color:var(--accent);margin-bottom:6px;">⏸️ Struk Tertahan (Klik untuk lanjutkan):</div>
+                <div id="heldOrdersList" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
+              </div>
+
+              <div class="pos-items" id="posItemsList"></div>
+
+              <div style="display:flex;gap:8px;margin-bottom:10px;">
+                <input type="text" id="voucherInput" placeholder="Kode promo (HEMAT10 / VIPGOLD20)" style="flex:1;padding:7px 10px;border:1px solid var(--border);border-radius:var(--radius-sm);font-size:0.8rem;" />
+                <button type="button" class="btn btn-secondary btn-sm" id="applyVoucherBtn">Pakai</button>
+              </div>
+              <div id="voucherTagWrap" style="margin-bottom:10px;display:none;"></div>
+
+              <div class="field" style="margin-bottom:10px;">
+                <label for="posCustName" style="font-size:0.76rem;">Nama Pelanggan / Meja (Opsional)</label>
+                <input type="text" id="posCustName" placeholder="Contoh: Meja 4 / Kak Rina" style="padding:7px 10px;font-size:0.82rem;" />
+              </div>
+
+              <div class="field" style="margin-bottom:10px;">
+                <label style="font-size:0.76rem;">Metode Pembayaran</label>
+                <div class="payment-pills" id="paymentPills">
+                  <button type="button" class="payment-pill is-active" data-pay="Tunai">💵 Tunai</button>
+                  <button type="button" class="payment-pill" data-pay="QRIS">📱 QRIS</button>
+                  <button type="button" class="payment-pill" data-pay="Transfer">🏦 Transfer</button>
+                </div>
+              </div>
+
+              <div class="field" id="cashReceivedWrap" style="margin-bottom:10px;">
+                <label for="posCashReceived" style="font-size:0.76rem;">Uang Diterima (Rp)</label>
+                <input type="number" id="posCashReceived" placeholder="0" min="0" style="padding:7px 10px;font-size:0.84rem;" />
+                <div class="cash-presets">
+                  <button type="button" class="chip" id="presetExactBtn">Uang Pas</button>
+                  <button type="button" class="chip" data-cash-preset="50000">50rb</button>
+                  <button type="button" class="chip" data-cash-preset="100000">100rb</button>
+                </div>
+              </div>
+
+              <div class="field" style="margin-bottom:10px;">
+                <label style="display:flex;align-items:center;justify-content:space-between;font-size:0.76rem;cursor:pointer;">
+                  <span>Tambah Pajak / Service (PPN 11%)</span>
+                  <input type="checkbox" id="posTaxToggle" style="width:16px;height:16px;accent-color:var(--accent);" />
+                </label>
+              </div>
+
+              <div id="qrisPreviewBox" style="display:none;margin-bottom:10px;padding:12px;border-radius:var(--radius-md);background:#FFFFFF;color:#181816;text-align:center;border:1px solid var(--border-strong);">
+                <div style="font-size:0.74rem;font-weight:800;letter-spacing:0.05em;margin-bottom:6px;">QRIS DINAMIS INSTAN</div>
+                <svg width="96" height="96" viewBox="0 0 24 24" fill="none" style="margin:0 auto;display:block;" aria-hidden="true">
+                  <rect x="2" y="2" width="7" height="7" stroke="#181816" stroke-width="2"/>
+                  <rect x="4" y="4" width="3" height="3" fill="#181816"/>
+                  <rect x="15" y="2" width="7" height="7" stroke="#181816" stroke-width="2"/>
+                  <rect x="17" y="4" width="3" height="3" fill="#181816"/>
+                  <rect x="2" y="15" width="7" height="7" stroke="#181816" stroke-width="2"/>
+                  <rect x="4" y="17" width="3" height="3" fill="#181816"/>
+                  <path d="M11 3h2v4h-2zM11 9h2v2h-2zM11 13h4v2h-4zM17 11h5v2h-5zM15 15h3v3h-3zM19 17h3v5h-3zM11 17h2v5h-2z" fill="#181816"/>
+                </svg>
+                <div style="font-size:0.78rem;margin-top:6px;font-weight:700;" id="qrisAmountLabel">Scan untuk bayar</div>
+              </div>
+
+              <div class="pos-summary">
+                <div class="pos-summary__row">
+                  <span>Subtotal</span>
+                  <span class="tabular" id="posSubtotal">Rp 0</span>
+                </div>
+                <div class="pos-summary__row" id="posTaxRow" style="display:none;">
+                  <span>PPN (11%)</span>
+                  <span class="tabular" id="posTax">Rp 0</span>
+                </div>
+                <div class="pos-summary__row" id="posDiscountRow" style="display:none;color:var(--success);">
+                  <span>Diskon Promo</span>
+                  <span class="tabular" id="posDiscount">- Rp 0</span>
+                </div>
+                <div class="pos-summary__row is-total">
+                  <span>Total Bayar</span>
+                  <span class="tabular" id="posTotal">Rp 0</span>
+                </div>
+                <div class="pos-summary__row" id="posChangeRow">
+                  <span>Kembalian</span>
+                  <strong class="tabular" id="posChange" style="color:var(--success);">Rp 0</strong>
+                </div>
+              </div>
+
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                <button type="button" class="btn btn-primary" id="payAndPrintBtn">🧾 Bayar &amp; Cetak</button>
+                <button type="button" class="btn btn-wa" id="sendReceiptWaBtn">💬 Kirim WA</button>
+              </div>
+            </aside>
+          </div>
+        </div>
+
+        <!-- Daily Revenue & Transaction History -->
+        <div class="card" style="margin-top:20px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
+            <div>
+              <h3 style="margin:0;font-size:1.05rem;">📊 Rekap Omzet &amp; Riwayat Transaksi Hari Ini</h3>
+              <span style="font-size:0.8rem;color:var(--ink-muted);">Otomatis tercatat setiap kali tombol "Bayar &amp; Cetak" diklik</span>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-secondary btn-sm" id="exportCsvBtn">📥 Export CSV</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="resetHistoryBtn">Reset Demo</button>
+            </div>
+          </div>
+
+          <div class="cash-kpis" style="margin-bottom:18px;">
+            <div class="cash-kpi">
+              <div class="cash-kpi__label">Total Omzet Hari Ini</div>
+              <div class="cash-kpi__val tabular is-in" id="kpiOmzet">Rp 0</div>
+            </div>
+            <div class="cash-kpi">
+              <div class="cash-kpi__label">Jumlah Transaksi</div>
+              <div class="cash-kpi__val tabular is-net" id="kpiTrxCount">0</div>
+            </div>
+            <div class="cash-kpi">
+              <div class="cash-kpi__label">Rata-rata / Order</div>
+              <div class="cash-kpi__val tabular" id="kpiAvgOrder">Rp 0</div>
+            </div>
+          </div>
+
+          <div class="ledger-table-wrap">
+            <table class="ledger-table">
+              <thead>
+                <tr>
+                  <th>No. Struk</th>
+                  <th>Pelanggan</th>
+                  <th>Metode</th>
+                  <th style="text-align:right;">Total</th>
+                  <th style="text-align:right;">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="trxHistoryBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services / Packages Section -->
+    <section id="services" class="services-section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow" data-i18n="servicesEyebrow">Jasa Pembuatan Kasir Custom</span>
+          <h2 class="section-head__title" data-i18n="servicesTitle">Miliki Aplikasi Kasir Pakai Nama &amp; Logo Usaha Anda</h2>
+          <p class="section-head__desc" data-i18n="servicesDesc">
+            Sekali bayar, langsung online, bisa dipakai di HP, tablet kasir, maupun laptop tanpa biaya bulanan.
+          </p>
+        </div>
+
+        <div class="pricing-grid" id="pricingGrid"></div>
+      </div>
+    </section>
+
+    <!-- Process Section -->
+    <section id="process" class="process-section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow" data-i18n="processEyebrow">Alur Pembuatan</span>
+          <h2 class="section-head__title" data-i18n="processTitle">Dari Kirim Daftar Menu Hingga Kasir Siap Pakai</h2>
+        </div>
+
+        <div class="process-grid" id="processGrid"></div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="faq-section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow" data-i18n="faqEyebrow">Pertanyaan Umum</span>
+          <h2 class="section-head__title" data-i18n="faqTitle">Yang Sering Ditanyakan Pemilik Usaha</h2>
+        </div>
+
+        <div class="faq-list" id="faqList"></div>
+      </div>
+    </section>
+
+    <!-- CTA Band -->
+    <section style="padding:40px 0 72px;">
+      <div class="container">
+        <div class="cta-band">
+          <div>
+            <h2 style="font-family:var(--font-serif);font-size:clamp(1.6rem,3vw,2.2rem);margin:0 0 8px;" data-i18n="ctaTitle">
+              Siap Tinggalkan Catatan Kertas &amp; Pakai Kasir Berkelas?
+            </h2>
+            <p style="margin:0;opacity:0.86;max-width:560px;" data-i18n="ctaDesc">
+              Konsultasikan kebutuhan kasir cafe, bakery, butik, atau laundry Anda via WhatsApp sekarang.
+            </p>
+          </div>
+          <div class="cta-band__actions">
+            <a href="#" id="ctaWaBtn" target="_blank" rel="noopener" class="btn btn-wa btn-lg" data-i18n="ctaBtnWa">Konsultasi Gratis via WA</a>
+            <a href="#" id="ctaUpworkBtn" target="_blank" rel="noopener" class="btn btn-dark btn-lg" data-i18n="ctaBtnUpwork">Lihat Profil Upwork</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div>
+        <strong id="footerBrand">KasirVIP</strong> — <span data-i18n="footerCopy">Aplikasi kasir web modern untuk UMKM naik kelas.</span>
+      </div>
+      <div class="footer__links">
+        <a href="#kasir" data-i18n="navPos">Demo Kasir</a>
+        <a href="#services" data-i18n="navServices">Paket Kasir</a>
+        <a href="#" id="footerTikTok" target="_blank" rel="noopener">TikTok</a>
+        <a href="#" id="footerEmail">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Printable Receipt Area (hidden on screen unless printing, or shown in modal) -->
+  <div class="modal" id="receiptModal" role="dialog" aria-modal="true" aria-labelledby="receiptModalTitle">
+    <div class="modal__box">
+      <div class="modal__head">
+        <h3 id="receiptModalTitle" style="margin:0;font-size:1.05rem;">🧾 Struk Pembayaran</h3>
+        <button class="btn-icon" id="closeReceiptModalBtn" type="button" aria-label="Tutup struk">✕</button>
+      </div>
+      <div class="invoice-paper" id="invoicePaper" style="margin-top:12px;padding:18px;border:1px solid #E6E1D6;border-radius:10px;"></div>
+      <div style="display:flex;gap:8px;margin-top:14px;">
+        <button type="button" class="btn btn-primary" style="flex:1;" id="printReceiptBtn">🖨️ Cetak / Simpan PDF</button>
+        <button type="button" class="btn btn-wa" style="flex:1;" id="modalWaReceiptBtn">💬 Kirim ke WA</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Order / Consultation Modal -->
+  <div class="modal" id="orderModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal__box">
+      <div class="modal__head">
+        <h3 id="modalTitle" style="margin:0;font-size:1.1rem;">Pesan Aplikasi Kasir Custom</h3>
+        <button class="btn-icon" id="closeModalBtn" type="button" aria-label="Tutup modal">✕</button>
+      </div>
+      <form id="modalOrderForm" style="display:flex;flex-direction:column;gap:12px;margin-top:14px;">
+        <div class="field">
+          <label for="modPkg">Paket Kasir yang Diminati</label>
+          <select id="modPkg">
+            <option value="Kasir Starter">Kasir Starter</option>
+            <option value="Kasir Pro + Laporan Omzet" selected>Kasir Pro + Laporan Omzet (Populer)</option>
+            <option value="Kasir Custom + Google Sheets">Kasir Custom + Google Sheets</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="modBiz">Nama Usaha / Jenis Bisnis</label>
+          <input type="text" id="modBiz" placeholder="Contoh: Kopi Senja / Laundry Express" required />
+        </div>
+        <div class="field">
+          <label for="modNote">Kebutuhan Khusus (Opsional)</label>
+          <textarea id="modNote" rows="3" placeholder="Misal: butuh 25 menu, warna emas hitam, cetak struk 58mm..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-wa" style="margin-top:4px;">💬 Kirim Brief ke WhatsApp</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
